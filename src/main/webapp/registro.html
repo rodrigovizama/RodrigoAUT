@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario | Catálogo Tecnológico</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #f1f5f9 50%, #f8fafc 100%);
+            padding: 20px;
+        }
+
+        .card-registro {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.18);
+            overflow: hidden;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-header {
+            background: #1e3a8a;
+            color: #ffffff;
+            padding: 28px 32px;
+            text-align: center;
+        }
+
+        .card-header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .card-header p {
+            font-size: 14px;
+            color: #bfdbfe;
+        }
+
+        .card-body {
+            padding: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 15px;
+            color: #0f172a;
+            background-color: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            background-color: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .form-group input::placeholder {
+            color: #94a3b8;
+        }
+
+        #btnRegistrar {
+            width: 100%;
+            padding: 13px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            background: #2563eb;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.1s ease;
+            margin-top: 6px;
+        }
+
+        #btnRegistrar:hover {
+            background: #1d4ed8;
+        }
+
+        #btnRegistrar:active {
+            transform: scale(0.99);
+        }
+
+        #mensaje {
+            margin-top: 18px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+        }
+
+        #mensaje.exito {
+            display: block;
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+
+        #mensaje.error {
+            display: block;
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        .footer-link {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .footer-link a {
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .footer-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card-registro">
+        <div class="card-header">
+            <h1>Registro de Usuario</h1>
+            <p>Crea tu cuenta para acceder al catálogo</p>
+        </div>
+
+        <div class="card-body">
+            <form id="formRegistro" action="RegistroServlet" method="post">
+
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej: Rodrigo Vizama">
+                </div>
+
+                <div class="form-group">
+                    <label for="correo">Correo:</label>
+                    <input type="email" id="correo" name="correo" placeholder="usuario@correo.cl">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••">
+                </div>
+
+                <button id="btnRegistrar" type="submit">
+                    Registrar
+                </button>
+
+            </form>
+
+            <p id="mensaje"></p>
+
+            <div class="footer-link">
+                ¿Ya tienes una cuenta? <a href="Login.html">Inicia sesión aquí</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const mensajeEl = document.getElementById("mensaje");
+
+        function mostrarMensaje(texto, tipo) {
+            mensajeEl.innerText = texto;
+            mensajeEl.className = tipo;
+        }
+
+        document.getElementById("formRegistro").addEventListener("submit", function(event) {
+            let nombre = document.getElementById("nombre").value.trim();
+            let correo = document.getElementById("correo").value.trim();
+            let password = document.getElementById("password").value.trim();
+
+            if (nombre === "" || correo === "" || password === "") {
+                event.preventDefault();
+                mostrarMensaje("Todos los campos son obligatorios", "error");
+            }
+        });
+
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.get("status") === "ok") {
+            mostrarMensaje("Usuario registrado correctamente", "exito");
+        } else if (params.get("error") === "campos_vacios") {
+            mostrarMensaje("Todos los campos son obligatorios", "error");
+        } else if (params.get("error") === "duplicado") {
+            mostrarMensaje("El usuario o correo ya existe", "error");
+        }
+    </script>
+
+</body>
+
+</html>

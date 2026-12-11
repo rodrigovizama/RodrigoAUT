@@ -1,0 +1,10 @@
+cl\rodrigo\qa\modelo\Compra.class
+cl\rodrigo\qa\servlet\LoginServlet.class
+cl\rodrigo\qa\database\DBQueries.class
+cl\rodrigo\qa\modelo\Producto.class
+cl\rodrigo\qa\dao\CompraDAO.class
+cl\rodrigo\qa\dao\ProductoDAO.class
+cl\rodrigo\qa\database\DBConnection.class
+cl\rodrigo\qa\dao\UsuarioDAO.class
+cl\rodrigo\qa\modelo\DetalleCompra.class
+cl\rodrigo\qa\modelo\Carrito.class

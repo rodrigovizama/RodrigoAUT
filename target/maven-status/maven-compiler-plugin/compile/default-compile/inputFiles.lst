@@ -1,0 +1,11 @@
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\main\java\cl\rodrigo\qa\dao\CompraDAO.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\main\java\cl\rodrigo\qa\dao\ProductoDAO.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\main\java\cl\rodrigo\qa\dao\UsuarioDAO.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\main\java\cl\rodrigo\qa\database\ConexionMySQLTest.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\main\java\cl\rodrigo\qa\database\DBConnection.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\main\java\cl\rodrigo\qa\database\DBQueries.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\main\java\cl\rodrigo\qa\modelo\Carrito.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\main\java\cl\rodrigo\qa\modelo\Compra.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\main\java\cl\rodrigo\qa\modelo\DetalleCompra.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\main\java\cl\rodrigo\qa\modelo\Producto.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\main\java\cl\rodrigo\qa\servlet\LoginServlet.java

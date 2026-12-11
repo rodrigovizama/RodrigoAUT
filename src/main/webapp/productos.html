@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Productos</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f5f6fa;
+}
+.header {
+    background: #1e3a8a;
+    color: white;
+    padding: 20px;
+}
+.contenedor {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    flex-wrap: wrap;
+    max-width: calc(100% - 360px);
+}
+.card {
+    width: 300px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.2);
+    overflow: hidden;
+}
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.card-body {
+    padding: 15px;
+}
+.precio {
+    color: #16a34a;
+    font-size: 22px;
+    font-weight: bold;
+}
+.stock {
+    color: #4b5563;
+    font-size: 14px;
+}
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover:not(:disabled) {
+    background: #1e40af;
+}
+button:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+#carrito {
+    position: fixed;
+    right: 20px;
+    top: 100px;
+    background: white;
+    width: 300px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 3px 10px rgba(0,0,0,0.2);
+}
+.comprar {
+    background: #16a34a;
+    margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1 id="tituloProductos">Catálogo Tecnológico</h1>
+</div>
+
+<div class="contenedor" id="catalogoProductos">
+    <p>Cargando productos...</p>
+</div>
+
+<div id="carrito">
+    <h2>🛒 Carrito</h2>
+    <ul id="listaCarrito"></ul>
+    <h3>Total: $<span id="total">0</span></h3>
+    <button id="btnComprar" class="comprar" onclick="comprar()">Comprar</button>
+</div>
+
+<script>
+let carrito = [];
+let total = 0;
+
+function obtenerIdBoton(nombre, idProducto) {
+    const n = nombre.toLowerCase();
+    if (n.includes("notebook")) return "btnNotebook";
+    if (n.includes("tablet")) return "btnTablet";
+    if (n.includes("ipad")) return "btnIpad";
+    return "btnProducto_" + idProducto;
+}
+
+async function cargarProductos() {
+    const contenedor = document.getElementById("catalogoProductos");
+    try {
+        const respuesta = await fetch("ProductoServlet");
+        if (!respuesta.ok) throw new Error("Error HTTP " + respuesta.status);
+
+        const productos = await respuesta.json();
+        contenedor.innerHTML = "";
+
+        if (productos.length === 0) {
+            contenedor.innerHTML = "<p>No hay productos disponibles en la base de datos.</p>";
+            return;
+        }
+
+        productos.forEach(p => {
+            const btnId = obtenerIdBoton(p.nombre, p.idProducto);
+            const sinStock = p.stock <= 0;
+            const precioFormateado = Number(p.precio).toLocaleString("es-CL");
+            const nombreEscapado = p.nombre.replace(/'/g, "\\'");
+
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+                <img src="${p.imagen}" alt="${p.nombre}"
+                     onerror="this.onerror=null; this.src='https://picsum.photos/300/200?random=${p.idProducto}';">
+                <div class="card-body">
+                    <h3>${p.nombre}</h3>
+                    <p>ID: ${p.idProducto}</p>
+                    <p>${p.descripcion}</p>
+                    <p class="stock">Stock disponible: <span id="stock_${p.idProducto}">${p.stock}</span></p>
+                    <p class="precio">$${precioFormateado}</p>
+                    <button id="${btnId}" ${sinStock ? "disabled" : ""}
+                        onclick="agregarCarrito(${p.idProducto}, '${nombreEscapado}', ${p.precio}, ${p.stock})">
+                        ${sinStock ? "Sin stock" : "Agregar al carrito"}
+                    </button>
+                </div>
+            `;
+            contenedor.appendChild(card);
+        });
+    } catch (error) {
+        console.error(error);
+        contenedor.innerHTML = "<p>Error al cargar los productos desde el servidor.</p>";
+    }
+}
+
+function agregarCarrito(id, nombre, precio, stockMax) {
+    const enCarrito = carrito.filter(item => item.id === id).length;
+    if (enCarrito >= stockMax) {
+        alert("No hay más stock disponible para " + nombre);
+        return;
+    }
+
+    carrito.push({
+        id: id,
+        nombre: nombre,
+        precio: precio
+    });
+
+    actualizarCarrito();
+}
+
+function actualizarCarrito() {
+    let lista = document.getElementById("listaCarrito");
+    lista.innerHTML = "";
+    total = 0;
+
+    carrito.forEach(item => {
+        total += item.precio;
+        lista.innerHTML += "<li>" + item.nombre + " - $" + Number(item.precio).toLocaleString("es-CL") + "</li>";
+    });
+
+    document.getElementById("total").innerText = Number(total).toLocaleString("es-CL");
+}
+
+async function comprar() {
+    if (carrito.length == 0) {
+        alert("Debe agregar productos");
+        return;
+    }
+
+    const ids = carrito.map(item => item.id).join(",");
+    const btnComprar = document.getElementById("btnComprar");
+    btnComprar.disabled = true;
+    btnComprar.innerText = "Procesando...";
+
+    try {
+        const respuesta = await fetch("CompraServlet", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+            },
+            body: "ids=" + encodeURIComponent(ids)
+        });
+
+        const data = await respuesta.json();
+
+        if (respuesta.ok && data.ok) {
+            window.location.href = "confirmacion.html";
+        } else {
+            alert(data.mensaje || "Error al procesar la compra");
+            btnComprar.disabled = false;
+            btnComprar.innerText = "Comprar";
+        }
+    } catch (error) {
+        console.error(error);
+        alert("Error de conexión con el servidor");
+        btnComprar.disabled = false;
+        btnComprar.innerText = "Comprar";
+    }
+}
+
+document.addEventListener("DOMContentLoaded", cargarProductos);
+</script>
+</body>
+</html>

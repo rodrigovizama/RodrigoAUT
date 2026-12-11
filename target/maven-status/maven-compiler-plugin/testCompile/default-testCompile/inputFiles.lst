@@ -1,0 +1,15 @@
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\test\java\cl\rodrigo\qa\drivers\Drivers.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\test\java\cl\rodrigo\qa\helpers\Helper.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\test\java\cl\rodrigo\qa\pages\CarritoPage.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\test\java\cl\rodrigo\qa\pages\ConfirmacionPage.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\test\java\cl\rodrigo\qa\pages\LoginPage.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\test\java\cl\rodrigo\qa\pages\ProductosPage.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\test\java\cl\rodrigo\qa\pages\RegistroPage.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\test\java\cl\rodrigo\qa\test\TestCarrito.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\test\java\cl\rodrigo\qa\test\TestCarritoBD.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\test\java\cl\rodrigo\qa\test\TestCompra.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\test\java\cl\rodrigo\qa\test\TestCompraCarrito.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\test\java\cl\rodrigo\qa\test\TestLogin.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\test\java\cl\rodrigo\qa\test\TestProductoDAO.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\test\java\cl\rodrigo\qa\test\TestSinStock.java
+C:\WorkSpaces_Automation\Ambiente_Base\RodrigoAUT\src\test\java\cl\rodrigo\qa\test\TestStock.java

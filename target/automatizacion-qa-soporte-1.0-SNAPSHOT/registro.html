@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Usuario</title>
+</head>
+
+<body>
+
+    <h1>Registro de Usuario</h1>
+
+    <form id="formRegistro">
+
+        <label>Nombre:</label>
+        <input type="text" id="nombre">
+
+        <br><br>
+
+        <label>Correo:</label>
+        <input type="email" id="correo">
+
+        <br><br>
+
+        <label>Contraseña:</label>
+        <input type="password" id="password">
+
+        <br><br>
+
+        <button id="btnRegistrar" type="submit">
+            Registrar
+        </button>
+
+    </form>
+
+    <br>
+
+    <p id="mensaje"></p>
+
+    <script>
+
+        document.getElementById("formRegistro")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                let nombre =
+                    document.getElementById("nombre").value;
+
+                let correo =
+                    document.getElementById("correo").value;
+
+                let password =
+                    document.getElementById("password").value;
+
+                if(nombre === "" ||
+                   correo === "" ||
+                   password === "") {
+
+                    document.getElementById("mensaje")
+                        .innerHTML =
+                        "Todos los campos son obligatorios";
+
+                    return;
+                }
+
+                document.getElementById("mensaje")
+                    .innerHTML =
+                    "Usuario registrado correctamente";
+
+            });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,15 @@
+cl\rodrigo\qa\drivers\Drivers.class
+cl\rodrigo\qa\test\TestCarrito.class
+cl\rodrigo\qa\helpers\Helper.class
+cl\rodrigo\qa\pages\RegistroPage.class
+cl\rodrigo\qa\test\TestLogin.class
+cl\rodrigo\qa\test\TestSinStock.class
+cl\rodrigo\qa\pages\CarritoPage.class
+cl\rodrigo\qa\test\TestCarritoBD.class
+cl\rodrigo\qa\pages\ConfirmacionPage.class
+cl\rodrigo\qa\test\TestCompraCarrito.class
+cl\rodrigo\qa\test\TestStock.class
+cl\rodrigo\qa\test\TestCompra.class
+cl\rodrigo\qa\test\TestProductoDAO.class
+cl\rodrigo\qa\pages\LoginPage.class
+cl\rodrigo\qa\pages\ProductosPage.class

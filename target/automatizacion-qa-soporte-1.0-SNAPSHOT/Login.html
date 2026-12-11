@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<title>Login</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f5f6fa;
+}
+
+.header{
+    background:#1e3a8a;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.login-container{
+
+    width:400px;
+    margin:80px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0px 2px 10px rgba(0,0,0,0.2);
+}
+
+input{
+
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom:20px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+
+    width:100%;
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1e40af;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+    <h1>QA Automation Store</h1>
+</div>
+
+<div class="login-container">
+
+    <h2>Iniciar Sesión</h2>
+
+    <form action="login" method="post">
+
+        <input
+            type="text"
+            id="usuario"
+            name="usuario"
+            placeholder="Usuario"
+            required>
+
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Contraseña"
+            required>
+
+        <button type="submit">
+
+            Ingresar
+
+        </button>
+
+    </form>
+
+</div>
+
+
+
+</body>
+</html>

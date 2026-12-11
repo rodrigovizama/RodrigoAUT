@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-11T17:02:17 CLST" name="SuiteQA" finished-at="2026-12-11T17:02:43 CLST" duration-ms="25147">
+    <groups>
+    </groups>
+    <test started-at="2026-12-11T17:02:17 CLST" name="Compra E2E Test" finished-at="2026-12-11T17:02:43 CLST" duration-ms="25147">
+      <class name="cl.rodrigo.qa.test.TestCompraE2E">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:cl.rodrigo.qa.test.TestCompraE2E@3eb738bb]" started-at="2026-12-11T17:02:18 CLST" name="setUp" finished-at="2026-12-11T17:02:21 CLST" duration-ms="2648" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="testFlujoCompraCompletoE2E()[pri:0, instance:cl.rodrigo.qa.test.TestCompraE2E@3eb738bb]" started-at="2026-12-11T17:02:21 CLST" name="testFlujoCompraCompletoE2E" description="Flujo E2E: Login -&gt; Agregar Notebook y Tablet -&gt; Comprar -&gt; Validar Stock y Compra en MySQL" finished-at="2026-12-11T17:02:37 CLST" duration-ms="16551" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testFlujoCompraCompletoE2E -->
+        <test-method is-config="true" signature="cerrarDriver()[pri:0, instance:cl.rodrigo.qa.test.TestCompraE2E@3eb738bb]" started-at="2026-12-11T17:02:37 CLST" name="cerrarDriver" finished-at="2026-12-11T17:02:43 CLST" duration-ms="5491" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cerrarDriver -->
+      </class> <!-- cl.rodrigo.qa.test.TestCompraE2E -->
+    </test> <!-- Compra E2E Test -->
+  </suite> <!-- SuiteQA -->
+</testng-results>

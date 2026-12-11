@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="SuiteQA">
+
+    <listeners>
+        <listener class-name="cl.rodrigo.qa.helpers.TestListener"/>
+    </listeners>
+
+    <!-- Descomenta si quieres correr el login aislado
+    <test name="Login Test">
+        <classes>
+            <class name="cl.rodrigo.qa.test.TestLogin"/>
+        </classes>
+    </test>
+    -->
+
+    <test name="Compra E2E Test">
+        <classes>
+            <class name="cl.rodrigo.qa.test.TestCompraE2E"/>
+        </classes>
+    </test>
+
+</suite>
