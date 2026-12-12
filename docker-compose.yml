@@ -1,0 +1,33 @@
+services:
+  mysql-qa:
+    image: mysql:8.0
+    container_name: mysql-qa
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: qa_automation
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  tomcat-app:
+    image: tomcat:10.1-jdk17
+    container_name: tomcat-app
+    depends_on:
+      mysql-qa:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql-qa
+      DB_PORT: 3306
+      DB_NAME: qa_automation
+      DB_USER: root
+      DB_PASS: root
+    ports:
+      - "8082:8080"
+    volumes:
+      - ./target/RodrigoAUT.war:/usr/local/tomcat/webapps/RodrigoAUT.war
