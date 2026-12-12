@@ -25,7 +25,11 @@ public class TestCompraE2E {
     private WebDriver driver;
     private ProductoDAO productoDAO;
 
-    private static final String URL_LOGIN = "http://localhost:8081/RodrigoAUT/Login.html";
+    /*private static final String URL_LOGIN = "http://localhost:8081/RodrigoAUT/Login.html";*/
+    private static final String BASE_URL = System.getenv("APP_URL") != null 
+            ? System.getenv("APP_URL") 
+            : "http://localhost:8081/RodrigoAUT";
+    private static final String URL_LOGIN = BASE_URL + "/Login.html";
     private static final int ID_NOTEBOOK = 1;
     private static final int ID_TABLET = 2;
 

@@ -17,7 +17,11 @@ public class TestLogin extends Helper {
     @BeforeMethod
     public void setUp() {
         iniciarDriver();
-        navegar("http://localhost:8081/RodrigoAUT/Login.html");
+        /*navegar("http://localhost:8081/RodrigoAUT/Login.html");*/
+        String baseUrl = System.getenv("APP_URL") != null 
+                ? System.getenv("APP_URL") 
+                : "http://localhost:8081/RodrigoAUT";
+        navegar(baseUrl + "/Login.html");
         login = new LoginPage(getDriver());
     }
 
