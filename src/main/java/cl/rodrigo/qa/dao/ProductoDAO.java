@@ -5,6 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
+import java.sql.SQLException;
 
 import cl.rodrigo.qa.database.DBConnection;
 import cl.rodrigo.qa.modelo.Producto;
@@ -67,7 +68,7 @@ public class ProductoDAO {
         return null;
     }
 
-    public boolean actualizarStock(int idProducto, int stockNuevo) {
+    /*public boolean actualizarStock(int idProducto, int stockNuevo) {
         String sql = "UPDATE productos SET stock = ? WHERE id_producto = ?";
 
         try (
@@ -83,6 +84,19 @@ public class ProductoDAO {
         }
 
         return false;
+    }*/
+    
+ // En ProductoDAO.java
+    public void actualizarStock(int idProducto, int stock) {
+        String sql = "UPDATE productos SET stock = ? WHERE id_producto = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, stock);
+            ps.setInt(2, idProducto);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     public boolean descontarStock(int idProducto, int cantidad) {
@@ -111,4 +125,6 @@ public class ProductoDAO {
         }
         return producto.getStock() >= cantidad;
     }
+    
+    
 }

@@ -44,8 +44,13 @@ public class TestCompraE2E {
     @Test(description = "Flujo E2E: Login -> Agregar Notebook y Tablet -> Comprar -> Validar Stock y Compra en MySQL")
     public void testFlujoCompraCompletoE2E() throws InterruptedException {
         // 1. Consultar estado inicial en MySQL antes de la compra
-        int stockInicialNotebook = productoDAO.obtenerProductoPorId(ID_NOTEBOOK).getStock();
-        int stockInicialTablet = productoDAO.obtenerProductoPorId(ID_TABLET).getStock();
+    	productoDAO.actualizarStock(ID_NOTEBOOK, 20);
+    	productoDAO.actualizarStock(ID_TABLET, 20);
+
+    	int stockInicialNotebook = productoDAO.obtenerProductoPorId(ID_NOTEBOOK).getStock();
+    	int stockInicialTablet = productoDAO.obtenerProductoPorId(ID_TABLET).getStock();
+        //int stockInicialNotebook = productoDAO.obtenerProductoPorId(ID_NOTEBOOK).getStock();
+        //int stockInicialTablet = productoDAO.obtenerProductoPorId(ID_TABLET).getStock();
         int totalComprasAntes = contarRegistrosCompra();
 
         // 2. Abrir Login e iniciar sesión

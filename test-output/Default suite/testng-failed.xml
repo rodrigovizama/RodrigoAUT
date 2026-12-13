@@ -3,11 +3,13 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="cl.rodrigo.qa.test.TestProductoDAO">
+      <class name="cl.rodrigo.qa.test.TestCompraE2E">
         <methods>
-          <include name="obtenerProductoPorId"/>
+          <include name="cerrarDriver"/>
+          <include name="setUp"/>
+          <include name="testFlujoCompraCompletoE2E"/>
         </methods>
-      </class> <!-- cl.rodrigo.qa.test.TestProductoDAO -->
+      </class> <!-- cl.rodrigo.qa.test.TestCompraE2E -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->
